@@ -14,6 +14,7 @@ const mainMenu = async () => {
             'List Tasks',
             'Complete Task',
             'Delete Task',
+            'Clear Screen',
             'Exit'
         ]
     });
@@ -30,6 +31,10 @@ const mainMenu = async () => {
             break;
         case 'Delete Task':
             await deleteTask();
+            break;
+        case 'Clear Screen':
+            console.clear();
+            await mainMenu();
             break;
         case 'Exit':
             console.log(chalk.green('Goodbye!'));
@@ -77,11 +82,16 @@ const completeTask = async () => {
         name: 'id',
         type: 'list',
         message: 'Select task to complete:',
-        choices: tasks.map(task => ({ name: `${task.id}. ${task.title}`, value: task.id }))
+        choices: [
+            ...tasks.map(task => ({ name: `${task.id}. ${task.title}`, value: task.id })),
+            { name: 'Back to Main Menu', value: 0 }
+        ]
     });
 
-    todo.completeTask(id);
-    console.log(chalk.green(`Task ${id} marked as completed.`));
+    if (id > 0) {
+        todo.completeTask(id);
+        console.log(chalk.green(`Task ${id} marked as completed.`));
+    }
     console.log();
     await mainMenu();
 }
@@ -99,11 +109,16 @@ const deleteTask = async () => {
         name: 'id',
         type: 'list',
         message: 'Select task to delete:',
-        choices: tasks.map(task => ({ name: `${task.id}. ${task.title}`, value: task.id }))
+        choices: [
+            ...tasks.map(task => ({ name: `${task.id}. ${task.title}`, value: task.id })),
+            { name: 'Back to Main Menu', value: 0 }
+        ]
     });
 
-    todo.deleteTask(id);
-    console.log(chalk.green(`Task ${id} deleted.`));
+    if (id > 0) {
+        todo.deleteTask(id);
+        console.log(chalk.green(`Task ${id} deleted.`));
+    }
     console.log();
     await mainMenu();
 }
